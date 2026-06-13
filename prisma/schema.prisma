@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model AdmissionInquiry {
+  id          String   @id @default(cuid())
+  studentName String
+  parentName  String
+  phone       String
+  email       String
+  classLevel  String
+  subjects    String
+  createdAt   DateTime @default(now())
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  rating    Int
+  content   String
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
